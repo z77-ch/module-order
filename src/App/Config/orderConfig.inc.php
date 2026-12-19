@@ -41,8 +41,11 @@ return [
     // financial's year close asks every module «anything open?» (open-work registry of
     // persistence-doctrine, scope `period-close`): an order dated in the year that sits in a
     // bookable phase (Termin, Geliefert — `OrderPhase::isBookable()`) is a WARNING (plan §13 step 10) — not invoiced.
+    // Scope `stocktake` (module-article, P7b stage 5): an order in Termin that reserves a counted
+    // article is a WARNING in Lager › Inventur.
     'openWorkChecks' => [
         'period-close' => [InvoiceableOrdersCheck::class],
+        'stocktake'    => [\Z77\Module\Order\Stock\ReservingOrdersCheck::class],
     ],
 
     // debtor's «Journal verbuchen» (ADR-054, owner 2026-10-24): the orders of the posted invoices move
@@ -57,6 +60,10 @@ return [
     // Bewegungen shows an order's movements as «Auftrag <number>» with the step in words; its lock
     // opens the order window.
     'stockSourceLinks' => [\Z77\Module\Order\Stock\OrderStockSourceLink::class],
+
+    // «Lager in Betrieb nehmen» (P7b stage 4, module-article's registry `stockSources`): the orders that
+    // stood in Termin / Geliefert before the stock journal existed are brought into it.
+    'stockSources' => [\Z77\Module\Order\Stock\OrderStockSource::class],
 
     // The backend dashboard (ADR-052): this module's pending work and «+ Neu» buttons —
     // module-backend collects every module's `dashboard` list (`DashboardContributors`).

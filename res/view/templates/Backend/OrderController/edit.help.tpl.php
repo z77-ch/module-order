@@ -27,7 +27,8 @@ $vat = $liableToVat ?? true;
 <p><strong>Löschen …</strong> (solange keine verbuchte Rechnung besteht) löscht den Auftrag mit einem Grund: er bleibt mit seiner Nummer unter «Gelöscht» aufbewahrt, eine fakturierte, noch nicht verbuchte Rechnung wird mit ihm gelöscht. Für Erfassungsfehler; ein Auftrag, der nicht zustande kommt, wird besser auf «Storniert» gesetzt (Reiter «Abgelegt»).</p>
 <p><strong>Verlauf und Belege</strong> (am Ende des Fensters, zum Aufklappen): der Verlauf zeigt jeden Statuswechsel (wann, wer, von → nach, wodurch), «Belege» die Rechnung mit ihrem Zahlungsstand und ihre Gutschriften — die Rechnung entsteht mit dem Fakturieren und lässt sich hier jederzeit wieder öffnen.</p>
 <h4>Lager</h4>
-<p><strong>Lager: noch nicht verfügbar — folgt.</strong> Die Phasen sind vorbereitet (Termin reserviert, ab Geliefert wird abgebucht), aber heute bucht ein Auftrag keinen Bestand und fragt nie nach einem Grund für eine Rückbuchung.</p>
+<p>In <strong>Termin</strong> reserviert der Auftrag seine Artikelpositionen, ab <strong>Geliefert</strong> bucht er sie vom Bestand ab; in Eröffnet und Abgelegt hält er nichts. Jede Änderung an den Positionen bucht nur den Unterschied.</p>
+<p>Kommt dabei gelieferte Ware zurück ins Lager — der Auftrag wird zurückgesetzt, eine Menge kleiner, eine Position entfernt —, fragt das Fenster nach dem <strong>Grund der Rückbuchung</strong>; ohne Grund wird nichts gespeichert. Beim Löschen gilt der Grund des Löschens. Eine Rücknahme (Menge mit Minuszeichen) braucht keinen. Zu wenig Bestand verhindert nichts. Die Zahlen: Auftragswesen › Lager › Bestand und Bewegungen.</p>
 
 <section data-help-field="contact">
 <h3>Kunde</h3>
@@ -129,6 +130,7 @@ $vat = $liableToVat ?? true;
 <section data-help-field="quantity">
 <h3>Menge</h3>
 <p>Mit höchstens drei Dezimalen (0.25 h). <strong>Negativ</strong> = eine Rücknahme (Ware zurück, im Lager ein Zugang).</p>
+<p>Hat die Menge einen <strong>Rahmen in der Warnfarbe</strong> (nicht rot), ist sie grösser als das, was vom Artikel frei ist. Mit der Maus darauf steht die Zahl, zum Beispiel <strong>verfügbar 18 Fl.</strong>: Bestand minus die Reservierungen der <strong>anderen</strong> Aufträge. Was dieser Auftrag selbst reserviert hat, zählt nicht gegen ihn. Steht derselbe Artikel auf mehreren Zeilen, ist die Menge der Zeilen darüber schon abgezogen. Es ist nur ein Hinweis für den Moment: speichern, bestätigen und liefern geht trotzdem. Er erscheint nur bei Artikeln mit «Führt Bestand», deren Bestand schon einmal erfasst wurde (Wareneingang, Korrektur, Anfangsbestand oder Inventur), und nur, solange der Auftrag nicht geliefert ist.</p>
 </section>
 
 <section data-help-field="unit">

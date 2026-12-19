@@ -39,7 +39,7 @@ Developed in the [z77-ch/z77-framework](https://github.com/z77-ch/z77-framework)
   document-mail kinds `quote`, `order-confirmation`, `delivery-note`.
 - **The stock seam**: every write calls article's `StockLedger::bringTo()` once with the order's
   complete target state (reserved in `confirmed`, consumed from `delivered` on). The ledger behind
-  it books nothing yet — see «Not built yet».
+  it writes module-article's stock journal (Auftragswesen › Lager).
 
 ## Requirements
 
@@ -82,11 +82,13 @@ Kunden erfassen») feed the backend assistant (ADR-055).
 
 ## Not built yet
 
-- **Stock screens** (plan P7b) — since stage 1 every order write books into module-article's
-  stock journal (Termin reserves, Geliefert / Abgeschlossen consume) and bringing consumed stock
-  back asks for a «Grund der Rückbuchung». Not built yet: stock figures on any screen, the go-live
-  step «Lager in Betrieb nehmen» for orders that stood in Termin / Geliefert before the update, the
-  stocktake warning, the «verfügbar» hint. The help says «Lager: noch nicht verfügbar — folgt».
+- **Stock — the rest of plan P7b.** Every order write books into module-article's stock journal
+  (Termin reserves, Geliefert / Abgeschlossen consume), bringing consumed stock back asks for a
+  «Grund der Rückbuchung», and the figures stand under Auftragswesen › Lager. Orders that stood in
+  Termin / Geliefert before the update come in with «Lager in Betrieb nehmen» (Lager › Bestand,
+  `OrderService::resyncStock()`). The order window marks a quantity above what is available
+  («verfügbar 18 Fl.», a hint, never a refusal), and the stocktake warns about the orders in Termin
+  that hold its goods (`Stock\ReservingOrdersCheck`). Not built yet: the closing stage 7.
 - **The quote is not archived** (owner decision 2026-11-13): its PDF is always rendered from the
   order as it stands. To keep what was offered, a second order with the quote's content is
   captured by hand and parked in a status of phase «Abgelegt»; there is no copy action.
